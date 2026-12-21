@@ -6,7 +6,7 @@
 
 Comparing decoder fixes for sub-distance failures on the gross code.
 
-## Status, 15 November 2026
+## Status, 13 December 2026
 
 **The question.**
 Iterative decoders of the circuit-level \[[144,12,12]\] gross code fail on some fault sets of weight 4, far below the circuit distance, and several fixes have been proposed, each tested against its own baseline.
@@ -19,10 +19,12 @@ The result to aim for is one table with a row per decoder: the failing sets by w
 - The orbit reduction of the Zenodo lists: 92,088,579 published rows reduce to 1,279,071 representatives under the translation group Z_12 × Z_6, which the canonical-labelling tool Bliss confirms is the full automorphism group of the detector error model ([the model and its symmetry](docs/explanation/model-and-symmetry.md), [the failure lists](docs/explanation/failure-lists.md)).
 
 **Running.**
-The other decoders of the comparison (Relay-BP with other settings, BP+OSD, BP+LSD, and Landa's augmentation under each) through the same exhaustive pass, toward a first table on 2 December 2026.
+The other decoders of the comparison (Relay-BP with other settings, BP+OSD, BP+LSD, and Landa's augmentation under each) through the same exhaustive pass.
+The runs resume in the last week of December, toward a first table in early January 2027.
 
 **Planned.**
-Results frozen on 12 December 2026; write-up on 19 December 2026.
+Results frozen in mid January 2027; write-up by the end of January 2027.
+Tesseract as a near-optimal reference on the sets the other decoders fail on, and AutDEC and GARI as further rows, follow if time allows.
 
 **A note on the dataset.**
 Ten of the Zenodo CSV files end before their last orbit is complete, 1,473 rows of 92 million in all, and eight end in a line without a newline.
