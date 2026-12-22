@@ -1,7 +1,8 @@
 # Reproduce the figures
 
 The results are produced in two stages.
-Long commands write raw outputs to `data/`, which is not committed; a short aggregation command then reads them and writes the committed files in `results/`, from which the documentation renders every figure.
+Long commands write raw outputs to `data/`, which is not committed.
+A short aggregation command then reads them and writes the committed files in `results/`, from which the documentation renders every figure.
 This page lists the commands of both stages in order.
 
 ## Stage one: lists and runs, to `data/`
@@ -15,7 +16,8 @@ uv run python scripts/build_lists.py
 This writes `data/lists/u1.npz` to `u4.npz` and `data/lists/lets.npz`, and the record `results/lists.json` with their counts and hashes.
 
 Then run each decoder over the lists, as [running a decoder over the support lists](run-tier1.md) describes.
-Each run writes `data/runs/<run_id>/`; the Relay-BP baseline took 45 minutes on 8 workers.
+Each run writes `data/runs/<run_id>/`.
+The Relay-BP baseline took 45 minutes on 8 workers.
 
 ## Stage two: aggregates, to `results/`
 
@@ -37,7 +39,8 @@ uv run nox -s figures
 This writes `results/floor_<run_id>.json` for each listed run and `results/ceiling.json`.
 The `[gate]` table of `scripts/runs.toml` names the Relay-BP baseline run that is compared with the trapping-set paper, and the command writes that comparison to `results/gate_relay_bp.json`.
 Each file names the hashes of its inputs (the run's files, the lists and the trapping-set file) and the commit of the code that wrote it.
-The command stops if a run is incomplete, if its configuration names another decoder or other lists than its entry, if a list in `data/lists/` differs from the one the run decoded, or if `lets.npz`, `u3.npz` or `u4.npz` differs from the build recorded in `results/lists.json`; in the last case, rebuild the lists as in stage one.
+The command stops if a run is incomplete, if its configuration names another decoder or other lists than its entry, if a list in `data/lists/` differs from the one the run decoded, or if `lets.npz`, `u3.npz` or `u4.npz` differs from the build recorded in `results/lists.json`.
+In the last case, rebuild the lists as in stage one.
 [The floor estimate](../explanation/floor-estimate.md) explains what these files hold.
 
 Run it from a clean checkout, so that the recorded commit carries no `-dirty` marker.
