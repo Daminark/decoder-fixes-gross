@@ -9,16 +9,4 @@ updates:
     groups:
       actions:
         patterns: ["*"]
-  - package-ecosystem: uv
-    directory: /
-    schedule:
-      interval: monthly
-    cooldown:
-      default-days: 7
-    groups:
-      python:
-        patterns: ["*"]
-    # relay-bp is pinned: its iteration counter changed between 0.2.0 and 0.2.2, and the
-    # wrapper in decoders.py corrects the 0.2.0 count, so a bump is a code change, not an update.
-    ignore:
-      - dependency-name: relay-bp
+  # The uv ecosystem is not watched: uv.lock is part of the experiment record and is upgraded on purpose.

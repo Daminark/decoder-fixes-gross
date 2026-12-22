@@ -7,7 +7,8 @@ It needs the lists in `data/lists/`, built by `scripts/build_lists.py`.
 ## Launch from a separate worktree
 
 Launch a long run from a checkout that nobody edits while it runs.
-Worker processes import the package when they start, so an edit made in the same folder after launch could reach some shards and not others, and the commit recorded in `config.json` would no longer describe the code that ran.
+Worker processes import the package when they start, so an edit made in the same folder after launch could reach some shards and not others.
+The commit recorded in `config.json` would then no longer describe the code that ran.
 
 From the main checkout, create a worktree at `main` and install the environment there:
 
@@ -26,13 +27,15 @@ uv run python -c "import numpy; print(numpy.random.SeedSequence().entropy)"
 ```
 
 Then start the run from the worktree, pointing `--data` at the main checkout's `data/`, so that the lists are read from there and the run is written there.
-The commands below assume the worktree sits beside the main checkout, as the `git worktree add` above puts it; adjust the `../decoder-fixes-gross` paths otherwise.
+The commands below assume the worktree sits beside the main checkout, as the `git worktree add` above puts it.
+Adjust the `../decoder-fixes-gross` paths otherwise.
 
 ```bash
 mkdir -p ../decoder-fixes-gross/data/runs && uv run python scripts/run_tier1.py --decoder relay-bp-baseline --seed SEED --run-id relay-bp-baseline --data ../decoder-fixes-gross/data 2>&1 | tee -a ../decoder-fixes-gross/data/runs/relay-bp-baseline.log
 ```
 
-The terminal must stay open while the run lasts: closing it sends SIGHUP to the whole foreground job, Python included, and the run stops at once.
+The terminal must stay open while the run lasts.
+Closing it sends SIGHUP to the whole foreground job, Python included, and the run stops at once.
 To run unattended instead, detach the run from the terminal, so that it survives the hangup, and send its output straight to the log, then follow the log as under Watch below:
 
 ```bash
@@ -75,12 +78,14 @@ ls ../decoder-fixes-gross/data/runs/relay-bp-baseline/shard_*.npz | wc -l
 ## Resume
 
 An interrupted run, whether by Ctrl-C, a crash or a shutdown, keeps every shard that was complete.
-A shard is written under a temporary name ending in `.tmp` and renamed once it is on disk, so a file named `shard_<k>.npz` is always complete; a leftover `.tmp` file is overwritten.
+A shard is written under a temporary name ending in `.tmp` and renamed once it is on disk, so that a file named `shard_<k>.npz` is always complete.
+A leftover `.tmp` file is overwritten.
 
 To resume, run the same command again from the same worktree at the same commit.
 The driver compares the configuration of the new command with the stored `config.json` and decodes only the shards that have no file.
 Each shard draws its translates and its decoder seed from its own stream of the run seed, and builds its own decoder, so a resumed shard is identical to the one an uninterrupted run would have written.
 
-A difference in any field of the configuration refuses to resume, by design: shards decoded by different code would be indistinguishable afterwards.
+A difference in any field of the configuration refuses to resume, by design.
+Shards decoded by different code would be indistinguishable afterwards.
 This covers the decoder and its settings, the seed, the shard size, the content of the lists, the package versions, and the commit, including a `-dirty` marker when tracked files differ from it.
 The remedy is a new run id.
