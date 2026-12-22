@@ -30,6 +30,7 @@ Thus a column is determined by the detectors it flips.
 The estimate of the failure floor weights each fault set by its probability at p between 1e-4 and 1e-3.
 Since every noise argument in the circuit equals p, we rebuild the circuit at p by multiplying each noise argument by p / 1e-3, and derive the model from it.
 Since which mechanisms exist does not depend on p, `h`, `l` and the column order are the same at every rate, and only the priors change.
+At p = 1e-4 every prior is between 0.09997 and 0.10026 times its value at 1e-3, so the departure from proportionality is under 0.3%.
 
 ## The translations
 
