@@ -5,15 +5,6 @@ Comparing decoder fixes for sub-distance failures on the Gross code
 ```{toctree}
 ---
 maxdepth: 1
-caption: Tutorials
-glob:
----
-tutorials/*
-```
-
-```{toctree}
----
-maxdepth: 1
 caption: How-to guides
 glob:
 ---
